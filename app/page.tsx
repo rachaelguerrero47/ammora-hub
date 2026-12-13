@@ -173,7 +173,10 @@ export default function Home() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: 24 }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
-        <h1 style={{ margin: 0, color: "#f97316" }}>Ammora Hub</h1>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <img src="/ammora-logo.png" alt="Ammora" style={{ width: 40, height: 40, borderRadius: "50%" }} />
+          <h1 style={{ margin: 0, color: "#f97316" }}>Ammora Hub</h1>
+        </div>
         <ConnectButton />
       </header>
 

@@ -171,87 +171,77 @@ export default function Home() {
   }
 
   return (
-    <div style={{
-      minHeight: "100vh",
-      backgroundImage: "url(/ammora-logo.png)",
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      backgroundRepeat: "no-repeat",
-      backgroundColor: "#0c0a09"
-    }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: 24, background: "rgba(12, 10, 9, 0.75)", minHeight: "100vh" }}>
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
-          <h1 style={{ margin: 0, color: "#f97316" }}>Ammora Hub</h1>
-          <ConnectButton />
-        </header>
+  <div style={{ maxWidth: 1100, margin: "0 auto", padding: 24 }}>
+    <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
+      <h1 style={{ margin: 0, color: "#f97316" }}>Ammora Hub</h1>
+      <ConnectButton />
+    </header>
 
-        <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
-          <button onClick={() => setPage("trade")} style={{ background: page === "trade" ? "#f97316" : "#44403c" }}>Trade</button>
-          <button onClick={() => setPage("create")} style={{ background: page === "create" ? "#f97316" : "#44403c" }}>Create</button>
+    <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+      <button onClick={() => setPage("trade")} style={{ background: page === "trade" ? "#f97316" : "#44403c" }}>Trade</button>
+      <button onClick={() => setPage("create")} style={{ background: page === "create" ? "#f97316" : "#44403c" }}>Create</button>
+    </div>
+
+    {page === "create" && (
+      <div className="box" style={{ maxWidth: 440 }}>
+        <h2>Create Token</h2>
+        <input value={name} onChange={e => setName(e.target.value)} placeholder="Name" style={{ marginBottom: 12 }} />
+        <input value={symbol} onChange={e => setSymbol(e.target.value)} placeholder="Symbol" style={{ marginBottom: 12 }} />
+        <input value={configId} onChange={e => setConfigId(e.target.value)} placeholder="Config ID" style={{ marginBottom: 12 }} />
+        <button onClick={handleCreate} disabled={!isConnected}>Create</button>
+        <p>{createStatus}</p>
+      </div>
+    )}
+
+    {page === "trade" && (
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 20 }}>
+        <div>
+          <h2>Launches</h2>
+          <div style={{ display: "grid", gap: 10 }}>
+            {launches.length === 0 && <p>Loading...</p>}
+            {launches.map((l: any) => (
+              <div
+                key={l.curve}
+                className="box"
+                onClick={() => setSelected(l)}
+                style={{
+                  cursor: "pointer",
+                  borderColor: selected?.curve === l.curve ? "#f97316" : "#292524"
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div>
+                    <strong>{l.name || "Token"}</strong>
+                    <div style={{ fontSize: 13, color: "#a8a29e", marginTop: 4 }}>{l.symbol}</div>
+                  </div>
+                  <div style={{ fontSize: 12, color: "#78716c" }}>{l.curve.slice(0, 6)}...{l.curve.slice(-4)}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {page === "create" && (
-          <div className="box" style={{ maxWidth: 440 }}>
-            <h2>Create Token</h2>
-            <input value={name} onChange={e => setName(e.target.value)} placeholder="Name" style={{ marginBottom: 12 }} />
-            <input value={symbol} onChange={e => setSymbol(e.target.value)} placeholder="Symbol" style={{ marginBottom: 12 }} />
-            <input value={configId} onChange={e => setConfigId(e.target.value)} placeholder="Config ID" style={{ marginBottom: 12 }} />
-            <button onClick={handleCreate} disabled={!isConnected}>Create</button>
-            <p>{createStatus}</p>
-          </div>
-        )}
-
-        {page === "trade" && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 20 }}>
-            <div>
-              <h2>Launches</h2>
-              <div style={{ display: "grid", gap: 10 }}>
-                {launches.length === 0 && <p>Loading...</p>}
-                {launches.map((l: any) => (
-                  <div
-                    key={l.curve}
-                    className="box"
-                    onClick={() => setSelected(l)}
-                    style={{
-                      cursor: "pointer",
-                      borderColor: selected?.curve === l.curve ? "#f97316" : "#292524"
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <div>
-                        <strong>{l.name || "Token"}</strong>
-                        <div style={{ fontSize: 13, color: "#a8a29e", marginTop: 4 }}>{l.symbol}</div>
-                      </div>
-                      <div style={{ fontSize: 12, color: "#78716c" }}>{l.curve.slice(0, 6)}...{l.curve.slice(-4)}</div>
-                    </div>
-                  </div>
-                ))}
+        <div className="box">
+          {selected ? (
+            <>
+              <h3>{selected.name || "Token"}</h3>
+              <div style={{ display: "flex", gap: 8, margin: "16px 0" }}>
+                <button onClick={() => setSide("buy")} style={{ flex: 1, background: side === "buy" ? "#f97316" : "#44403c" }}>Buy</button>
+                <button onClick={() => setSide("sell")} style={{ flex: 1, background: side === "sell" ? "#f97316" : "#44403c" }}>Sell</button>
               </div>
-            </div>
-
-            <div className="box">
-              {selected ? (
-                <>
-                  <h3>{selected.name || "Token"}</h3>
-                  <div style={{ display: "flex", gap: 8, margin: "16px 0" }}>
-                    <button onClick={() => setSide("buy")} style={{ flex: 1, background: side === "buy" ? "#f97316" : "#44403c" }}>Buy</button>
-                    <button onClick={() => setSide("sell")} style={{ flex: 1, background: side === "sell" ? "#f97316" : "#44403c" }}>Sell</button>
-                  </div>
-                  <input value={amount} onChange={e => setAmount(e.target.value)} placeholder={side === "buy" ? "0.01 ETH" : "amount"} />
-                  <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-                    <button onClick={handleQuote} style={{ flex: 1 }}>Quote</button>
-                    <button onClick={handleSwap} disabled={!isConnected} style={{ flex: 1 }}>Swap</button>
-                  </div>
-                  <p>{quote}</p>
-                  <p style={{ fontSize: 13, color: "#a8a29e" }}>{status}</p>
-                </>
-              ) : (
-                <p style={{ color: "#78716c" }}>Select a launch</p>
-              )}
-            </div>
-          </div>
-        )}
+              <input value={amount} onChange={e => setAmount(e.target.value)} placeholder={side === "buy" ? "0.01 ETH" : "amount"} />
+              <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
+                <button onClick={handleQuote} style={{ flex: 1 }}>Quote</button>
+                <button onClick={handleSwap} disabled={!isConnected} style={{ flex: 1 }}>Swap</button>
+              </div>
+              <p>{quote}</p>
+              <p style={{ fontSize: 13, color: "#a8a29e" }}>{status}</p>
+            </>
+          ) : (
+            <p style={{ color: "#78716c" }}>Select a launch</p>
+          )}
+        </div>
       </div>
-    </div>
-  );
-}
+    )}
+  </div>
+);
